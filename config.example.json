@@ -1,0 +1,26 @@
+{
+  "title": "今日作战台",
+  "serviceCheckUrl": "",
+  "serviceLabel": "本地服务",
+  "quickActions": [
+    { "label": "访达", "appPath": "/System/Library/CoreServices/Finder.app" },
+    { "label": "终端", "appPath": "/System/Applications/Utilities/Terminal.app" },
+    { "label": "浏览器", "url": "https://github.com/sixwei2025/huixin-desk-studio" }
+  ],
+  "whispers": {
+    "morning": "早安，先干今天最重的那一件事 · 点我",
+    "afternoon": "点那轮落日，留 25 分钟只干一件事 · 点我",
+    "evening": "收尾前，把明天的第一步写在便签上 · 点我",
+    "lateNight": "夜深了，今晚先合上电脑歇一会儿 · 点我"
+  },
+  "easterEgg": {
+    "title": "致正在努力的你",
+    "body": "不需要每天都跑得飞快，\n把桌面收拾干净，把今天这一件事做完，\n就已经很棒了。\n\n灵感致敬：AFangTeam / FangDesk2027",
+    "button": "收下啦"
+  },
+  "completionNote": {
+    "title": "这一轮专注收工",
+    "body": "喝口水，起来活动一下肩颈。\n下一步，稳稳往前推就行。",
+    "button": "好的"
+  }
+}
