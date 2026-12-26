@@ -1,7 +1,7 @@
 ---
 name: huixin-desk-studio
 display_name: 汇芯桌面翻修与原生小组件工坊
-version: 1.0.0
+version: 1.0.1
 description: macOS 桌面翻修与原生 Swift/AppKit 桌面小组件工坊：先只读盘点桌面文件并经用户确认归档到 3–5 个文件夹，再通过 System Events 切换清透晨曦或东方暮色 Retina 壁纸、为文件夹刷入 4 枚高对比暖象牙白图标，并编译启动可拖拽的深色毛玻璃作战台与「落日专注球」小组件，支持一键无损还原。当用户说「整理 Mac 桌面」「翻修桌面」「装桌面小组件」「做落日专注球」「安装 huixin-desk-studio」时立即使用。
 ---
 

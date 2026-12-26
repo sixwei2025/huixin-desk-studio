@@ -271,6 +271,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var sunWindow: DesktopLayerWindow!
     private var sunView: SunView!
     private var statusItem: NSStatusItem!
+    private var statusMenu: NSMenu!
 
     private var clockLabel: NSTextField!
     private var dateLabel: NSTextField!
@@ -454,14 +455,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             } else {
                 btn.title = "☀"
             }
+            btn.toolTip = "左键弹出 / 隐藏桌面组件 · 右键菜单"
+            btn.target = self
+            btn.action = #selector(handleStatusBarClick(_:))
+            btn.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
         let menu = NSMenu()
         menu.addItem(withTitle: "显示 / 隐藏桌面组件", action: #selector(toggleVisibility), keyEquivalent: "").target = self
+        menu.addItem(withTitle: "放回桌面壁纸层", action: #selector(sendToDesktopLayer), keyEquivalent: "").target = self
         menu.addItem(withTitle: "重置组件位置", action: #selector(resetPositions), keyEquivalent: "").target = self
         menu.addItem(withTitle: "打开彩蛋寄语", action: #selector(showEasterEgg), keyEquivalent: "").target = self
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle: "退出桌面组件", action: #selector(quitApp), keyEquivalent: "q").target = self
-        statusItem.menu = menu
+        statusMenu = menu
+        // 不直接绑定 statusItem.menu，避免左键点击先弹菜单多点一次
+    }
+
+    @objc private func handleStatusBarClick(_ sender: NSStatusBarButton) {
+        if let event = NSApp.currentEvent,
+           event.type == .rightMouseUp || (event.type == .leftMouseUp && event.modifierFlags.contains(.control)) {
+            statusItem.menu = statusMenu
+            sender.performClick(nil)
+            statusItem.menu = nil
+            return
+        }
+        toggleVisibility()
     }
 
     private func updateClock() {
@@ -600,13 +618,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func toggleVisibility() {
-        if widgetWindow.isVisible {
-            widgetWindow.orderOut(nil)
-            sunWindow.orderOut(nil)
-        } else {
+        let desktopLevel = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
+        if !widgetWindow.isVisible {
+            // 当前隐藏：直接弹出到最前，避免被当前应用窗口挡住
+            widgetWindow.level = .floating
+            sunWindow.level = .floating
             widgetWindow.orderFrontRegardless()
             sunWindow.orderFrontRegardless()
+            NSApp.activate(ignoringOtherApps: true)
+        } else if widgetWindow.level == desktopLevel {
+            // 当前可见但压在桌面层（被窗口挡住）：点小太阳直接浮出到最前
+            widgetWindow.level = .floating
+            sunWindow.level = .floating
+            widgetWindow.orderFrontRegardless()
+            sunWindow.orderFrontRegardless()
+            NSApp.activate(ignoringOtherApps: true)
+        } else {
+            // 当前已浮出在最前：再点一次收起隐藏
+            widgetWindow.orderOut(nil)
+            sunWindow.orderOut(nil)
         }
+    }
+
+    @objc private func sendToDesktopLayer() {
+        let desktopLevel = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
+        widgetWindow.level = desktopLevel
+        sunWindow.level = desktopLevel
+        widgetWindow.orderFrontRegardless()
+        sunWindow.orderFrontRegardless()
     }
 
     @objc private func resetPositions() {
